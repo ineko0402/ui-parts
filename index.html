@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UI Parts — UI部品カタログ</title>
+<style>
+:root{color-scheme:light;--paper:#f7f7f3;--ink:#222820;--muted:#596459;--line:#dce1d8;--green:#204b37;--soft:#e7efe7;font-family:system-ui,-apple-system,"Yu Gothic",sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink)}button,input,textarea{font:inherit}button{cursor:pointer}button:disabled{opacity:.55;cursor:default}button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible,textarea:focus-visible{outline:3px solid #557d68;outline-offset:3px}a{color:var(--green)}[hidden]{display:none!important}
+.wrap{width:min(1320px,100% - 64px);margin:auto}.top{background:#fcfcf9;border-bottom:1px solid var(--line)}.top .wrap{display:flex;justify-content:space-between;align-items:center;min-height:66px;gap:12px}.brand{font-weight:800;text-decoration:none;color:var(--ink);display:flex;gap:11px;align-items:center;letter-spacing:-.025em}.logo{display:grid;grid-template-columns:repeat(2,5px);gap:3px;background:var(--green);padding:8px;border-radius:7px}.logo i{background:#e4f1df;width:5px;height:5px;border-radius:1px}.top small,.intro p,.meta,.side p,.desc{color:var(--muted)}main{padding-block:38px 60px}.intro{background:#e9efe5;border:1px solid #dbe5d8;padding:30px 34px;border-radius:19px;margin-bottom:30px}.intro h1{margin:0;font-size:clamp(26px,5vw,43px);letter-spacing:-.055em}.intro p{margin:10px 0 0;font-size:14px;line-height:1.75}.layout{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:24px;align-items:start}.controls{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.tabs,.switch{display:flex;gap:5px;flex-wrap:wrap}.tabs button,.switch button,.quiet,.pick,.solid,summary{border-radius:8px;border:1px solid var(--line);background:white;color:var(--ink);padding:8px 11px;font-size:13px;font-weight:650}.tabs button[aria-pressed=true],.switch button[aria-pressed=true],.pick[aria-pressed=true]{background:var(--soft);border-color:#a6bda9;color:var(--green)}.switch{background:#eeefe9;padding:3px;border-radius:10px}.switch button{border-color:transparent;padding:6px 9px;background:transparent}.meta{font-size:12px;margin:13px 0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.card,.side,.shared article{background:#fff;border:1px solid var(--line);border-radius:15px;padding:15px;min-width:0}.card.selected{border-color:#668e72}.stage{background-color:#f3f5f0;background-image:radial-gradient(#b7c7b5 0.7px,transparent .7px);background-size:12px 12px;border-radius:10px;overflow:auto;height:172px;display:flex;align-items:center}.stage iframe{width:100%;min-width:0;height:100%;border:0}.mobile .stage iframe{width:100%;max-width:245px;margin:auto;border-inline:1px solid #dce1d8;background:#f7f9f4}.card-head{display:flex;align-items:center;justify-content:space-between;gap:7px;margin-top:12px}.card h2,.shared h2{font-size:16px;margin:0}.badge{white-space:nowrap;border-radius:20px;background:#ebf1e9;color:#365540;padding:3px 8px;font-size:11px}.badge.pc{background:#ececf7;color:#484771}.badge.phone{background:#f7ebe0;color:#73512f}.desc{font-size:12px;line-height:1.6;margin:7px 0 11px}.pick{width:100%}.side{position:sticky;top:16px}.side h2{font-size:16px;margin:0;display:flex;justify-content:space-between;align-items:center}.count{background:var(--soft);color:var(--green);min-width:30px;border-radius:20px;text-align:center;padding:4px 7px;font-size:12px}.side p{font-size:12px;line-height:1.6}.side ul{padding:0;list-style:none;margin:12px 0;max-height:245px;overflow:auto}.side li{display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px solid var(--line);font-size:13px}.side li button{border:0;background:white;font-size:18px;color:var(--muted);padding:4px 8px}.solid{background:var(--green);color:white;border-color:var(--green)}.side .solid,.side .quiet{width:100%;margin-top:7px}.side .quiet{display:block;text-align:center;text-decoration:none}.copy-link{display:flex;gap:7px;flex-wrap:wrap}#fallback{width:100%;min-height:80px;margin-top:8px}#status{min-height:1em;margin-bottom:0}.shared{max-width:900px}.shared article{margin-top:13px}.shared ul{font-size:14px;line-height:1.7;padding-left:22px}.shared summary{cursor:pointer;display:list-item}.shared pre{background:#222c25;color:#f0f5ef;overflow:auto;padding:15px;border-radius:8px;font-size:12px;tab-size:2}
+@media(max-width:980px){.wrap{width:calc(100% - 36px)}.layout{grid-template-columns:minmax(0,1fr) 240px}}@media(max-width:740px){.layout{display:flex;flex-direction:column-reverse}.layout>section,.side{width:100%}.side{position:static}.side ul{max-height:105px}.intro{padding:19px}.wrap{width:calc(100% - 24px)}main{padding-top:18px}.grid{gap:9px}.card{padding:9px}.card-head{align-items:flex-start;flex-direction:column}.stage{height:150px}.top small{font-size:11px}}@media(max-width:350px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="?" aria-label="UI Parts カタログ"><span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i></span> UI Parts</a><small>UI部品カタログ</small></div></header>
+<main class="wrap">
+<section class="intro"><h1 id="heading">UI部品を選ぶ</h1><p id="intro">部品を操作して、使いたいものを選択。まとめたリンクをAIに渡せます。</p></section>
+<div class="layout" id="catalogue">
+<section aria-label="部品一覧">
+<div class="controls">
+<div id="tabs" class="tabs" role="group" aria-label="カテゴリ"></div>
+<div class="switch" role="group" aria-label="プレビュー幅"><button type="button" data-width="desktop" aria-pressed="true">PC幅</button><button type="button" data-width="mobile" aria-pressed="false">スマホ幅</button></div>
+</div>
+<p id="meta" class="meta"></p><div id="cards" class="grid"></div>
+</section>
+<aside class="side"><h2>選んだ部品 <span id="count" class="count" aria-live="polite">0件</span></h2><p id="empty">カードの「追加」で部品を選べます。</p><ul id="selection" aria-label="選んだ部品"></ul><button id="copy" class="solid" disabled>共有リンクをコピー</button><a id="review" class="quiet" hidden>共有ページを開く</a><p id="status" role="status"></p><textarea id="fallback" aria-label="コピーする共有リンク" readonly hidden></textarea></aside>
+</div>
+<section id="shared" class="shared" aria-label="共有した部品" hidden>
+<div class="copy-link"><button id="share-copy" class="solid">共有リンクをコピー</button><button id="ai-copy" class="quiet">AI向けテキストをコピー</button><a id="edit" class="quiet" href="?">カタログで編集</a></div>
+<p id="share-status" role="status"></p><textarea id="share-fallback" aria-label="コピー用のテキスト" rows="5" readonly hidden style="width:100%"></textarea>
+<div id="details"></div>
+</section>
+</main>
+<script>
+const demoStyles = `
+:root{font:14px system-ui,sans-serif;color:#24332a}*{box-sizing:border-box}
+body{margin:0;padding:12px}button,input,select{font:inherit;max-width:100%}
+button{cursor:pointer;border:1px solid #afc3b1;border-radius:7px;background:#fff;color:#204b37;padding:5px 9px}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid #315c46;outline-offset:2px}
+.primary{background:#204b37;color:white;border-color:#204b37}input:not([type=checkbox]):not([type=range]){width:100%;border:1px solid #afc3b1;border-radius:7px;background:white;padding:6px 8px}
+.panel{max-width:360px;margin:auto;background:#fff;border:1px solid #dce1d8;border-radius:10px;padding:9px 11px}p{margin:7px 0 0}ul{margin:5px 0 0;padding-left:20px}small,output{color:#4e6356}
+.row{display:flex;align-items:center;gap:6px;flex-wrap:wrap}[hidden]{display:none!important}table{width:100%;border-collapse:collapse;text-align:left;font-size:12px}th,td{padding:4px 3px;border-bottom:1px solid #e1e7de}th button{padding:2px 5px;font-size:12px}
+summary{cursor:pointer;font-weight:650}details+details{margin-top:6px;border-top:1px solid #dce1d8;padding-top:6px}dialog{max-width:calc(100% - 20px);border:1px solid #afc3b1;border-radius:10px;padding:12px}dialog::backdrop{background:#23352c55}[aria-selected=true]{background:#204b37;color:white}
+@media(max-width:270px){.wide-only{display:none}.phone-nav{display:block!important}.nav-links{flex-direction:column;align-items:stretch}.compact .panel{padding:6px}.actions{flex-direction:column;align-items:stretch}.panel{font-size:12px}}
+`;
+const categoryNames = ['すべて','基本・レイアウト','入力・操作','表示・フィードバック','状態・応用'];
+const parts = [
+  {id:'button', name:'ボタン', category:2, device:'both', purpose:'保存や送信など、ひとつの操作を実行します。', pc:'複数の操作を横に並べます。', phone:'操作を縦に並べ、押せる幅を広げます。',
+    html:'<div class="panel"><div class="row actions"><button class="primary" id="save">保存</button><button id="reset">取り消す</button></div><p><output id="result" aria-live="polite">入力内容を確認してください</output></p></div>',
+    js:"document.querySelector('#save').onclick = () => document.querySelector('#result').value = '保存しました';\ndocument.querySelector('#reset').onclick = () => document.querySelector('#result').value = '変更を取り消しました';"},
+  {id:'search', name:'検索欄', category:2, device:'both', purpose:'入力した言葉で候補を絞ります。', pc:'入力と同時に、入力欄の下の候補を絞ります。', phone:'入力欄をカード幅いっぱいに広げ、候補を下に表示します。',
+    html:'<div class="panel"><input id="query" type="search" placeholder="例：請求" aria-label="書類名を検索"><ul id="items"><li>請求書</li><li>見積書</li><li>納品書</li></ul><p id="no-result" role="status" hidden>該当する書類がありません</p></div>',
+    js:"const items = [...document.querySelectorAll('#items li')];\ndocument.querySelector('#query').oninput = ({target}) => {\n  items.forEach(item => item.hidden = !item.textContent.includes(target.value.trim()));\n  document.querySelector('#no-result').hidden = items.some(item => !item.hidden);\n};"},
+  {id:'table', name:'一覧表', category:1, device:'pc', purpose:'明細を列で比較し、金額順に並べ替えます。', pc:'品名・分類・金額を表示します。金額ボタンで昇順と降順を切り替えます。', phone:'分類列を隠し、品名と金額を表示します。',
+    html:'<div class="panel"><table aria-label="備品一覧"><thead><tr><th scope="col">品名</th><th scope="col" class="wide-only">分類</th><th scope="col" id="amount"><button id="sort">金額 ↕</button></th></tr></thead><tbody><tr data-price="900"><td>コピー用紙</td><td class="wide-only">消耗品</td><td>¥900</td></tr><tr data-price="240"><td>付箋</td><td class="wide-only">文具</td><td>¥240</td></tr><tr data-price="550"><td>ホルダー</td><td class="wide-only">文具</td><td>¥550</td></tr></tbody></table></div>',
+    js:"const body = document.querySelector('tbody');\nlet direction = 1;\ndocument.querySelector('#sort').onclick = ({currentTarget}) => {\n  const rows = [...body.rows];\n  rows.sort((a, b) => direction * (a.dataset.price - b.dataset.price));\n  body.append(...rows);\n  document.querySelector('#amount').setAttribute('aria-sort', direction === 1 ? 'ascending' : 'descending');\n  currentTarget.textContent = direction === 1 ? '金額 ↑' : '金額 ↓';\n  direction *= -1;\n};"},
+  {id:'nav', name:'ナビゲーション', category:1, device:'both', purpose:'複数の画面を切り替えます。', pc:'移動先を横並びで表示します。', phone:'メニューを開くと移動先が縦に表示されます。',
+    html:'<div class="panel"><nav aria-label="画面切り替え"><button id="menu" class="phone-nav" style="display:none" aria-controls="links" aria-expanded="false">☰ メニュー</button><div id="links" class="row nav-links"><button aria-pressed="true">ホーム</button><button aria-pressed="false">一覧</button><button aria-pressed="false">設定</button></div></nav><p id="screen" aria-live="polite">ホームを表示中</p></div>',
+    js:"const menu = document.querySelector('#menu');\nconst links = document.querySelector('#links');\nconst phone = matchMedia('(max-width:270px)');\nfunction syncMenu() {\n  links.hidden = phone.matches && menu.getAttribute('aria-expanded') === 'false';\n}\nmenu.onclick = () => {\n  menu.setAttribute('aria-expanded', String(links.hidden));\n  syncMenu();\n};\nphone.addEventListener('change', syncMenu);\nlinks.onclick = ({target}) => {\n  if (target.tagName !== 'BUTTON') return;\n  [...links.children].forEach(button => button.setAttribute('aria-pressed', String(button === target)));\n  document.querySelector('#screen').textContent = target.textContent + 'を表示中';\n};\nsyncMenu();"},
+  {id:'toggle',name:'トグル',category:2,device:'both',purpose:'通知などの設定をオン・オフします。',pc:'ラベルをクリックして切り替えます。',phone:'同じラベルをタップして切り替えます。',
+    html:'<div class="panel"><label class="row"><input id="toggle" type="checkbox" role="switch"> メール通知</label><p><output id="state">オフ</output></p></div>',
+    js:"document.querySelector('#toggle').onchange = ({target}) => {\n  document.querySelector('#state').value = target.checked ? 'オン' : 'オフ';\n};"},
+  {id:'slider',name:'スライダー',category:2,device:'both',purpose:'範囲内の数値を調整します。',pc:'ドラッグや矢印キーで調整します。',phone:'指でつまみを動かします。',
+    html:'<div class="panel"><label for="volume">音量 <output id="level" for="volume">40%</output></label><input id="volume" type="range" min="0" max="100" value="40" style="width:100%;accent-color:#204b37"></div>',
+    js:"document.querySelector('#volume').oninput = ({target}) => document.querySelector('#level').value = target.value + '%';"},
+  {id:'accordion',name:'アコーディオン',category:3,device:'both',purpose:'補足情報を必要に応じて展開します。',pc:'見出しをクリックすると説明が開きます。',phone:'見出しをタップすると、縦方向に説明が開きます。',
+    html:'<div class="panel"><details name="faq"><summary>支払方法</summary><p>振込に対応しています。</p></details><details name="faq"><summary>配送について</summary><p>平日に発送します。</p></details></div>',js:''},
+  {id:'dialog',name:'確認モーダル',category:3,device:'both',purpose:'操作前に確認を求めます。',pc:'中央に確認ダイアログを表示し、Escで閉じられます。',phone:'画面幅に収まる確認ダイアログを表示します。',
+    html:'<div class="panel"><button id="open">確認を開く</button><p><output id="message">操作を選択してください</output></p><dialog id="confirm" aria-labelledby="prompt"><strong id="prompt">変更を保存しますか？</strong><form method="dialog" class="row" style="margin-top:8px"><button value="cancel">戻る</button><button class="primary" value="ok">保存</button></form></dialog></div>',
+    js:"const dialog = document.querySelector('#confirm');\ndocument.querySelector('#open').onclick = () => {\n  dialog.returnValue = '';\n  dialog.showModal();\n};\ndialog.onclose = () => {\n  document.querySelector('#message').value = dialog.returnValue === 'ok' ? '保存しました' : '確認を閉じました';\n};"},
+  {id:'pagination',name:'ページ切り替え',category:3,device:'both',purpose:'長い一覧を複数ページに分けます。',pc:'前へ・次へで表示中の項目を切り替えます。',phone:'同じ操作をコンパクトに表示します。',
+    html:'<div class="panel"><output id="page">1 / 3</output><p id="item">項目 A</p><div class="row" style="margin-top:6px"><button id="prev" disabled>前へ</button><button id="next">次へ</button></div></div>',
+    js:"let index = 0;\nconst pages = ['項目 A', '項目 B', '項目 C'];\nconst previous = document.querySelector('#prev');\nconst next = document.querySelector('#next');\nfunction move(delta) {\n  index += delta;\n  document.querySelector('#page').value = (index + 1) + ' / ' + pages.length;\n  document.querySelector('#item').textContent = pages[index];\n  previous.disabled = index === 0;\n  next.disabled = index === pages.length - 1;\n}\nprevious.onclick = () => move(-1);\nnext.onclick = () => move(1);"},
+  {id:'fab',name:'フローティングボタン',category:2,device:'phone',purpose:'スマホでよく使う追加操作を右下に置きます。',pc:'プレビュー領域の右下から新規入力を開きます。',phone:'画面右下から片手で新規入力を開けます。',
+    html:'<div class="panel" style="position:relative;min-height:110px"><span id="notes">メモはまだありません</span><button class="primary" id="add" aria-label="メモを追加" style="position:absolute;right:8px;bottom:8px;border-radius:50%;width:40px;height:40px;font-size:19px">＋</button><form id="note" hidden style="margin-top:5px"><input name="memo" aria-label="メモ" required maxlength="40"><button style="margin-top:3px">追加</button></form></div>',
+    js:"const form = document.querySelector('#note');\nconst add = document.querySelector('#add');\nadd.onclick = () => {\n  add.hidden = true;\n  form.hidden = false;\n  form.elements.memo.focus();\n};\nform.onsubmit = event => {\n  event.preventDefault();\n  document.querySelector('#notes').textContent = form.elements.memo.value;\n  form.reset();\n  form.hidden = true;\n  add.hidden = false;\n  add.focus();\n};"},
+  {id:'theme',name:'ダークモード切替',category:4,device:'both',purpose:'明るい表示と暗い表示を切り替えます。',pc:'プレビュー内の背景色と文字色を切り替えます。',phone:'タップで同じ表示切替を行います。',
+    html:'<div class="panel" id="theme"><button id="mode" aria-pressed="false">ダークモード</button><p>表示イメージ</p></div>',
+    js:"document.querySelector('#mode').onclick = ({currentTarget}) => {\n  const dark = currentTarget.getAttribute('aria-pressed') === 'false';\n  currentTarget.setAttribute('aria-pressed', String(dark));\n  const panel = document.querySelector('#theme');\n  panel.style.background = dark ? '#263229' : '';\n  panel.style.color = dark ? '#fff' : '';\n};"},
+  {id:'retry',name:'エラー表示と再試行',category:4,device:'both',purpose:'読み込みが失敗したとき、同じ操作をやり直せるようにします。',pc:'エラーの説明と再試行ボタンを表示します。',phone:'説明の下に再試行ボタンを表示します。',
+    html:'<div class="panel"><strong id="load-status" role="status">読み込みに失敗しました</strong><p><button id="retry">再試行</button></p></div>',
+    js:"document.querySelector('#retry').onclick = ({currentTarget}) => {\n  const status = document.querySelector('#load-status');\n  status.textContent = '読み込み中…';\n  currentTarget.disabled = true;\n  setTimeout(() => {\n    status.textContent = '読み込みが完了しました';\n    currentTarget.hidden = true;\n  }, 500);\n};"}
+];
+const deviceNames = {both:'両対応', pc:'PC向け', phone:'スマホ向け'};
+const params = new URLSearchParams(location.search);
+const selected = new Set((params.get('parts') || '').split(',').filter(id => parts.some(part => part.id === id)));
+let category = 0;
+let width = 'desktop';
+const byId = id => document.getElementById(id);
+function node(tag, className, text) {
+  const el = document.createElement(tag);
+  if (className) el.className = className;
+  if (text !== undefined) el.textContent = text;
+  return el;
+}
+function pageUrl(share) {
+  const url = new URL(location.href);
+  url.search = '';
+  url.hash = '';
+  if (selected.size) url.searchParams.set('parts', [...selected].join(','));
+  if (share) url.searchParams.set('view', 'share');
+  return url.href;
+}
+function source(part, preview) {
+  const breakpoint = preview === 'mobile' ? '10000px' : preview === 'desktop' ? '0px' : '600px';
+  const styles = demoStyles.replaceAll('270px', breakpoint);
+  const js = part.js.replaceAll('270px', breakpoint);
+  return '<!doctype html>\n<html lang="ja">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>' + part.name + '</title>\n<style>' + styles + '</style>\n</head>\n<body>\n' + part.html + (js ? '\n<script>\n' + js + '\n</' + 'script>' : '') + '\n</body>\n</html>';
+}
+function badge(part) {
+  return node('span', 'badge ' + part.device, deviceNames[part.device]);
+}
+function updateSelection() {
+  byId('count').textContent = selected.size + '件';
+  byId('empty').hidden = selected.size > 0;
+  byId('copy').disabled = selected.size === 0;
+  byId('review').hidden = selected.size === 0;
+  byId('review').href = pageUrl(true);
+  byId('status').textContent = '';
+  byId('fallback').hidden = true;
+  for (const card of byId('cards').children) {
+    const active = selected.has(card.dataset.id);
+    const button = card.querySelector('.pick');
+    card.classList.toggle('selected', active);
+    button.setAttribute('aria-pressed', String(active));
+    button.textContent = active ? '✓ 選択済み' : '＋ 追加';
+  }
+  byId('selection').replaceChildren(...[...selected].map(id => {
+    const part = parts.find(item => item.id === id);
+    const row = node('li', '', part.name);
+    const remove = node('button', '', '×');
+    remove.type = 'button';
+    remove.setAttribute('aria-label', part.name + 'を選択から外す');
+    remove.onclick = () => {
+      selected.delete(id);
+      updateSelection();
+      const next = byId('selection').querySelector('button') || byId('cards').querySelector('.pick');
+      next?.focus();
+    };
+    row.append(remove);
+    return row;
+  }));
+}
+function renderCards() {
+  const visible = parts.filter(part => category === 0 || part.category === category);
+  byId('meta').textContent = visible.length + '件の部品';
+  byId('cards').replaceChildren(...visible.map(part => {
+    const card = node('article', 'card');
+    card.dataset.id = part.id;
+    const stage = node('div', 'stage');
+    const frame = node('iframe');
+    frame.title = part.name + 'の操作プレビュー';
+    frame.setAttribute('sandbox', 'allow-scripts');
+    frame.srcdoc = source(part, width);
+    stage.append(frame);
+    const title = node('div', 'card-head');
+    title.append(node('h2', '', part.name), badge(part));
+    const pick = node('button', 'pick');
+    pick.type = 'button';
+    pick.setAttribute('aria-label', part.name + 'を選択');
+    pick.onclick = () => {
+      if (selected.has(part.id)) selected.delete(part.id);
+      else selected.add(part.id);
+      updateSelection();
+    };
+    card.append(stage, title, node('p', 'desc', part.purpose), pick);
+    return card;
+  }));
+  updateSelection();
+}
+function initCatalogue() {
+  categoryNames.forEach((name, index) => {
+    const button = node('button', '', name);
+    button.type = 'button';
+    button.setAttribute('aria-pressed', String(index === 0));
+    button.onclick = () => {
+      category = index;
+      [...byId('tabs').children].forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+      renderCards();
+    };
+    byId('tabs').append(button);
+  });
+  const switches = document.querySelectorAll('[data-width]');
+  switches.forEach(button => {
+    button.onclick = () => {
+      if (width === button.dataset.width) return;
+      width = button.dataset.width;
+      switches.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+      byId('cards').classList.toggle('mobile', width === 'mobile');
+      for (const card of byId('cards').children) {
+        const part = parts.find(item => item.id === card.dataset.id);
+        card.querySelector('iframe').srcdoc = source(part, width);
+      }
+    };
+  });
+  byId('copy').onclick = () => copyText(pageUrl(true), 'status', 'fallback', location.protocol === 'file:' ? 'ローカル用リンクをコピーしました。端末間の共有には公開URLが必要です。' : '共有リンクをコピーしました。');
+  renderCards();
+}
+async function copyText(value, statusId, fallbackId, success) {
+  const fallback = byId(fallbackId);
+  fallback.hidden = true;
+  try {
+    await navigator.clipboard.writeText(value);
+    byId(statusId).textContent = success;
+  } catch {
+    fallback.value = value;
+    fallback.hidden = false;
+    fallback.focus();
+    fallback.select();
+    byId(statusId).textContent = '自動コピーできなかったため、表示されたテキストをコピーしてください。';
+  }
+}
+function initShare() {
+  byId('catalogue').hidden = true;
+  byId('shared').hidden = false;
+  byId('heading').textContent = '選んだUI部品';
+  byId('intro').textContent = selected.size + '件。サイトの概要とこのリンクをAIに渡せます。';
+  byId('edit').href = pageUrl(false);
+  byId('share-copy').onclick = () => copyText(pageUrl(true),'share-status','share-fallback', location.protocol === 'file:' ? 'ローカル用リンクをコピーしました。端末間の共有には公開URLが必要です。' : '共有リンクをコピーしました。');
+  const chosen = [...selected].map(id => parts.find(part => part.id === id));
+  byId('ai-copy').onclick = () => {
+    const sections = chosen.map(part => [
+      '## ' + part.name + '（' + deviceNames[part.device] + '）', part.purpose,
+      'PC幅：' + part.pc, 'スマホ幅：' + part.phone, '\x60\x60\x60html', source(part), '\x60\x60\x60'
+    ].join('\n'));
+    const text = ['以下のUI部品を参考に、指定したサイトを作成してください。', '作りたいサイトの概要：［ここに記入］', ...sections].join('\n\n');
+    copyText(text,'share-status','share-fallback','AI向けテキストをコピーしました。');
+  };
+  byId('ai-copy').disabled = chosen.length === 0;
+  if (!chosen.length) byId('details').append(node('p', '', '共有リンクに表示できる部品がありません。カタログから部品を選んでください。'));
+  for (const part of chosen) {
+    const article = node('article');
+    const heading = node('div', 'card-head');
+    heading.append(node('h2', '', part.name), badge(part));
+    const list = node('ul');
+    list.append(node('li', '', 'PC幅 — ' + part.pc), node('li', '', 'スマホ幅 — ' + part.phone));
+    const disclosure = node('details');
+    disclosure.append(node('summary', '', 'HTML・CSS・JavaScript'), node('pre', '', source(part)));
+    article.append(heading, node('p', '', part.purpose), list, disclosure);
+    byId('details').append(article);
+  }
+}
+if (params.get('view') === 'share') initShare();
+else initCatalogue();
+</script>
+</body>
+</html>
