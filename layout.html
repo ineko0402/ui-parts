@@ -1,0 +1,246 @@
+<!doctype html>
+<!-- レイアウト体験の試作。部品を画面の決まった場所へ置き、PC幅・スマホ幅で動きを確かめる -->
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>レイアウト体験</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:12px;font:14px system-ui,sans-serif;background:#f7f7f3;color:#222820}
+button{font:inherit;cursor:pointer;border:1px solid #afc3b1;border-radius:8px;background:#fff;color:#204b37;padding:6px 10px}
+[aria-pressed=true]{background:#204b37;color:#fff}
+.bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px}
+#palette button{touch-action:none;cursor:grab}
+#stage{overflow:hidden}
+#screen{position:relative;display:flex;flex-direction:column;background:#fff;border:1px solid #afc3b1;border-radius:10px;overflow:hidden;transform-origin:top left}
+#scroll{flex:1;overflow:auto;display:flex;flex-direction:column}
+#middle{display:flex;flex:1 0 auto;align-items:stretch}
+[data-zone=main]{flex:1;min-width:0;padding:8px}
+[data-zone=left],[data-zone=right]{display:flex;flex-direction:column}
+.dragging [data-zone]{outline:2px dashed #b9c9bb;outline-offset:-3px;min-width:60px;min-height:34px}
+.dragging [data-zone].ok{background:#e1eede;outline-color:#204b37}
+.part{position:relative;cursor:grab}
+.part>.remove{position:absolute;right:2px;top:2px;padding:0 6px;opacity:.6;z-index:2}
+.header{display:flex;gap:16px;align-items:center;padding:12px 40px 12px 14px;background:#204b37;color:#fff}
+.header nav{margin-left:auto;display:flex;gap:14px}.menu{display:none}
+.banner{padding:8px 14px;background:#fff0cf}.breadcrumb{padding:8px 14px;color:#596459}
+.sidebar{width:180px;flex:1;background:#e7efe7;padding:34px 14px;line-height:2.4}
+.hero{padding:42px 16px;text-align:center;background:#dcead8;border-radius:10px;margin-bottom:8px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:8px}.cards div{height:110px;border:1px solid #dce1d8;border-radius:8px;padding:10px}
+.table table{width:100%;border-collapse:collapse;margin-bottom:8px}.table td{border-bottom:1px solid #dce1d8;padding:9px}
+.form{display:grid;gap:8px;padding:12px 0}.form input{padding:8px}
+.footer{padding:24px 14px;background:#33403a;color:#fff;text-align:center}
+.tabbar{display:flex;justify-content:space-around;padding:12px;border-top:1px solid #afc3b1;background:#fff}
+[data-zone=float] .part{position:static}[data-zone=float] .remove{top:auto;bottom:128px;right:16px;z-index:3}
+.fab{position:absolute;right:16px;bottom:70px;z-index:3}.fab .big{width:56px;height:56px;border-radius:50%;background:#204b37;color:#fff;font-size:24px}
+.phone .header nav,.phone [data-zone=left],.phone [data-zone=right]{display:none}
+.phone .menu{display:block}.phone .cards{grid-template-columns:1fr}
+.phone.open [data-zone=left],.phone.open [data-zone=right]{display:flex;position:absolute;top:0;bottom:0;left:0;z-index:4;box-shadow:0 0 0 999px #0006}
+.phone.dragging [data-zone=left],.phone.dragging [data-zone=right]{display:flex}
+.pages{display:flex;gap:4px}.pages a{padding:7px 12px;border-radius:8px;text-decoration:none;font-size:13px;font-weight:650;color:#204b37}.pages a[aria-current=page]{background:#204b37;color:#fff}
+.site{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid #dce1d8}
+.group{display:flex;flex-wrap:wrap;gap:4px;align-items:center;padding:4px 8px;border:1px solid #dce1d8;border-radius:10px}.group small{color:#596459}
+.search{padding:6px 0}.search input{width:100%;padding:9px;border:1px solid #afc3b1;border-radius:20px}
+.tabs{display:flex;border-bottom:2px solid #dce1d8;margin-bottom:8px}.tabs button{border:0;border-radius:0;border-bottom:3px solid transparent}.tabs [aria-selected=true]{border-bottom-color:#204b37;font-weight:700}
+.kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:8px}.kpi div{border:1px solid #dce1d8;border-radius:8px;padding:10px}.kpi b{display:block;font-size:22px}
+.graph{display:flex;align-items:flex-end;gap:14px;height:150px;padding:10px;margin-bottom:8px;border:1px solid #dce1d8;border-radius:8px}.graph i{flex:1;background:#8fb09a;border-radius:4px 4px 0 0}
+[data-zone=overlay]{display:flex;justify-content:flex-end;gap:12px}[data-zone=overlay] .part{position:static;display:flex;gap:2px;padding:4px}[data-zone=overlay] .remove{position:static}
+.layer{position:absolute;inset:0;z-index:6;background:#0006;cursor:default}.layer[hidden]{display:none}
+.drawer{position:absolute;top:0;bottom:0;left:0;width:240px;padding:14px;background:#fff;line-height:2.6}
+.modal{position:absolute;top:35%;left:50%;transform:translateX(-50%);width:280px;padding:18px;background:#fff;border-radius:12px;text-align:center}
+.phone .kpi{grid-template-columns:1fr}
+#ghost{position:fixed;pointer-events:none;z-index:9;padding:6px 10px;border-radius:8px;background:#222820;color:#fff}
+</style>
+</head>
+<body>
+<header class="site"><b>UI Parts</b><nav class="pages" aria-label="画面の切り替え"><a href="index.html">パーツを見る</a><a href="layout.html" aria-current="page">レイアウトを組む</a></nav></header>
+<div class="bar" id="presets">お手本：<button data-preset="admin">管理画面</button><button data-preset="blog">ブログ</button><button data-preset="app">スマホアプリ</button><button data-preset="empty">白紙</button></div>
+<div class="bar" id="palette"></div>
+<div class="bar"><button id="pc" aria-pressed="true">PC幅</button><button id="phone" aria-pressed="false">スマホ幅</button><button id="copy">AI向けにコピー</button><small id="status" role="status">部品はドラッグで配置。タップでも追加できます。</small></div>
+<div id="stage"><div id="screen">
+  <div data-zone="top"></div>
+  <div data-zone="overlay"></div>
+  <div id="scroll"><div id="middle"><div data-zone="left"></div><div data-zone="main"></div><div data-zone="right"></div></div><div data-zone="bottom"></div></div>
+  <div data-zone="fixed"></div>
+  <div data-zone="float"></div>
+</div></div>
+<textarea id="output" rows="8" style="width:100%;margin-top:8px" hidden></textarea>
+<script>
+/** @typedef {{name: string, group: string, zones: string[], html: string}} Part */
+/** @type {Record<string, Part>} zones の先頭がタップ追加時の置き場所 */
+const parts = {
+  header: {name: 'ヘッダー', group: '上部', zones: ['top'], html: '<div class="header"><button class="menu" data-menu>☰</button><b>My App</b><nav><span>一覧</span><span>設定</span></nav></div>'},
+  banner: {name: 'バナー', group: '上部', zones: ['top', 'main'], html: '<div class="banner">お知らせ：新機能を公開しました</div>'},
+  breadcrumb: {name: 'パンくず', group: '上部', zones: ['main', 'top'], html: '<div class="breadcrumb">ホーム › 商品 › 詳細</div>'},
+  sidebar: {name: 'サイドバー', group: '横', zones: ['left', 'right'], html: '<div class="sidebar">ホーム<br>一覧<br>分析<br>設定</div>'},
+  hero: {name: 'ヒーロー', group: '本文', zones: ['main'], html: '<div class="hero"><h2>新しいアイデアを形に</h2><button>はじめる</button></div>'},
+  cards: {name: 'カード', group: '本文', zones: ['main'], html: '<div class="cards"><div>カード A</div><div>カード B</div><div>カード C</div></div>'},
+  table: {name: '一覧表', group: '本文', zones: ['main'], html: '<div class="table"><table>' + '<tr><td>コピー用紙</td><td>¥900</td></tr><tr><td>付箋</td><td>¥240</td></tr>'.repeat(3) + '</table></div>'},
+  form: {name: 'フォーム', group: '本文', zones: ['main'], html: '<div class="form"><input placeholder="氏名"><input placeholder="メール"><button>送信</button></div>'},
+  search: {name: '検索欄', group: '本文', zones: ['main', 'top'], html: '<div class="search"><input type="search" placeholder="🔍 キーワードで検索" aria-label="検索"></div>'},
+  tabs: {name: 'タブ', group: '本文', zones: ['main', 'top'], html: '<div class="tabs" role="tablist"><button role="tab" aria-selected="true">概要</button><button role="tab" aria-selected="false">詳細</button><button role="tab" aria-selected="false">履歴</button></div>'},
+  kpi: {name: 'KPIカード', group: '本文', zones: ['main'], html: '<div class="kpi"><div>売上<b>¥120,000</b></div><div>件数<b>48</b></div><div>達成率<b>62%</b></div></div>'},
+  graph: {name: 'グラフ', group: '本文', zones: ['main'], html: '<div class="graph" role="img" aria-label="棒グラフ"><i style="height:40%"></i><i style="height:65%"></i><i style="height:50%"></i><i style="height:90%"></i><i style="height:70%"></i></div>'},
+  drawer: {name: 'ドロワー', group: '重ねる', zones: ['overlay'], html: '<button data-open>ドロワーを開く</button><div class="layer" hidden data-close><nav class="drawer"><button data-close>× 閉じる</button><br>ホーム<br>通知<br>設定</nav></div>'},
+  modal: {name: 'モーダル', group: '重ねる', zones: ['overlay'], html: '<button data-open>モーダルを開く</button><div class="layer" hidden><div class="modal" role="dialog" aria-label="確認"><p>変更を保存しますか？</p><button data-close>戻る</button> <button data-close>保存</button></div></div>'},
+  footer: {name: 'フッター', group: '下部', zones: ['bottom'], html: '<div class="footer">会社情報　利用規約　お問い合わせ</div>'},
+  tabbar: {name: '下部タブ', group: '下部', zones: ['fixed'], html: '<div class="tabbar"><span>🏠 ホーム</span><span>🔍 検索</span><span>👤 設定</span></div>'},
+  fab: {name: 'FAB', group: '重ねる', zones: ['float'], html: '<div class="fab"><button class="big">＋</button></div>'}
+};
+/** @type {Record<string, string>} */
+const zoneNames = {top: '上部（固定）', overlay: '重ねて表示（ボタンで開く）', left: '左', main: '本文', right: '右', bottom: 'ページ末尾', fixed: '下部（固定）', float: '右下に浮かせる'};
+/** @type {Record<string, Record<string, string[]>>} */
+const presets = {
+  admin: {top: ['header'], left: ['sidebar'], main: ['breadcrumb', 'kpi', 'graph', 'table']},
+  blog: {top: ['header'], main: ['hero', 'cards'], right: ['sidebar'], bottom: ['footer']},
+  app: {top: ['header'], main: ['banner', 'cards', 'table'], fixed: ['tabbar'], float: ['fab']},
+  empty: {}
+};
+/** @type {Record<string, string[]>} */
+let layout = {};
+const screenBox = document.querySelector('#screen');
+const stage = document.querySelector('#stage');
+
+function render() {
+  // 画面を切り替えても、組んだ配置が残るようにする
+  try { localStorage.setItem('layout', JSON.stringify(layout)); } catch {}
+  document.querySelectorAll('[data-zone]').forEach(zone => {
+    zone.replaceChildren(...(layout[zone.dataset.zone] || []).map(id => {
+      const box = document.createElement('div');
+      box.className = 'part';
+      box.dataset.id = id;
+      box.innerHTML = parts[id].html + '<button class="remove" aria-label="' + parts[id].name + 'を外す">×</button>';
+      // サイドバーは列の高さいっぱいに伸ばす
+      if (id === 'sidebar') Object.assign(box.style, {flex: '1', display: 'flex', flexDirection: 'column'});
+      box.querySelector('.remove').onclick = () => { removePart(id); render(); };
+      return box;
+    }));
+  });
+}
+/** @param {string} id */
+function removePart(id) {
+  Object.values(layout).forEach(list => { if (list.includes(id)) list.splice(list.indexOf(id), 1); });
+}
+/** @param {string} id @param {string} zone @param {string=} before */
+function placePart(id, zone, before) {
+  removePart(id);
+  const list = layout[zone] ||= [];
+  const position = before ? list.indexOf(before) : -1;
+  list.splice(position < 0 ? list.length : position, 0, id);
+  render();
+}
+/** 画面の実寸を保ったまま縮小し、狭い端末でもPC幅の配置を確かめられるようにする */
+function fitScreen() {
+  const isPhone = screenBox.classList.contains('phone');
+  const width = isPhone ? 375 : 960;
+  const scale = Math.min(1, stage.clientWidth / width);
+  Object.assign(screenBox.style, {width: width + 'px', height: '600px', transform: 'scale(' + scale + ')', marginLeft: Math.max(0, (stage.clientWidth - width * scale) / 2) + 'px'});
+  stage.style.height = 600 * scale + 'px';
+}
+/** タップとドラッグの両方を同じ処理で扱う（標準のドラッグはスマホで動かないため） */
+function startDrag(event, id, isNew) {
+  const origin = {x: event.clientX, y: event.clientY};
+  let ghost = null;
+  let target = null;
+  const move = ({clientX, clientY}) => {
+    if (!ghost && Math.hypot(clientX - origin.x, clientY - origin.y) < 6) return;
+    if (!ghost) {
+      ghost = document.body.appendChild(Object.assign(document.createElement('div'), {id: 'ghost', textContent: parts[id].name}));
+      screenBox.classList.add('dragging');
+    }
+    ghost.style.left = clientX + 10 + 'px';
+    ghost.style.top = clientY + 10 + 'px';
+    const hit = document.elementFromPoint(clientX, clientY);
+    const zone = hit?.closest('[data-zone]');
+    document.querySelectorAll('.ok').forEach(item => item.classList.remove('ok'));
+    target = zone && parts[id].zones.includes(zone.dataset.zone) ? {zone: zone.dataset.zone, before: hit.closest('.part')?.dataset.id} : null;
+    if (target) zone.classList.add('ok');
+  };
+  const finish = ({type}) => {
+    removeEventListener('pointermove', move);
+    removeEventListener('pointerup', finish);
+    removeEventListener('pointercancel', finish);
+    document.querySelectorAll('.ok').forEach(item => item.classList.remove('ok'));
+    screenBox.classList.remove('dragging');
+    if (ghost) {
+      ghost.remove();
+      if (target && target.before !== id) placePart(id, target.zone, target.before);
+    } else if (isNew && type === 'pointerup') {
+      placePart(id, parts[id].zones[0]);
+    }
+  };
+  addEventListener('pointermove', move);
+  addEventListener('pointerup', finish);
+  addEventListener('pointercancel', finish);
+}
+
+// 部品が増えても探せるよう、置き場所ごとにまとめる
+['上部', '横', '本文', '下部', '重ねる'].forEach(group => {
+  const box = Object.assign(document.createElement('div'), {className: 'group'});
+  box.append(Object.assign(document.createElement('small'), {textContent: group}));
+  Object.entries(parts).filter(([, part]) => part.group === group).forEach(([id, part]) => {
+    const button = Object.assign(document.createElement('button'), {textContent: part.name});
+    button.onpointerdown = event => startDrag(event, id, true);
+    button.onclick = event => { if (event.detail === 0) placePart(id, part.zones[0]); }; // キーボード操作用
+    box.append(button);
+  });
+  document.querySelector('#palette').append(box);
+});
+screenBox.onpointerdown = event => {
+  const box = event.target.closest('.part');
+  if (!box || event.target.closest('button, input')) return;
+  // タッチではスクロールを優先し、配置替えは部品ボタンから行う
+  if (event.pointerType !== 'mouse') return;
+  event.preventDefault();
+  startDrag(event, box.dataset.id, false);
+};
+screenBox.addEventListener('click', event => {
+  const part = event.target.closest('.part');
+  if (event.target.closest('[data-open]')) part.querySelector('.layer').hidden = false;
+  // 背景そのものを押したときも閉じる（ドロワー内の文字では閉じない）
+  if (event.target.matches('[data-close]')) part.querySelector('.layer').hidden = true;
+  const tab = event.target.closest('[role=tab]');
+  if (tab) [...tab.parentElement.children].forEach(item => item.setAttribute('aria-selected', String(item === tab)));
+  if (event.target.closest('[data-menu]')) screenBox.classList.toggle('open');
+  else if (!event.target.closest('.sidebar')) screenBox.classList.remove('open');
+});
+document.querySelectorAll('[data-preset]').forEach(button => {
+  button.onclick = () => { layout = structuredClone(presets[button.dataset.preset]); render(); };
+});
+['pc', 'phone'].forEach(mode => {
+  document.querySelector('#' + mode).onclick = () => {
+    screenBox.classList.toggle('phone', mode === 'phone');
+    screenBox.classList.remove('open');
+    ['pc', 'phone'].forEach(item => document.querySelector('#' + item).setAttribute('aria-pressed', String(item === mode)));
+    fitScreen();
+  };
+});
+document.querySelector('#copy').onclick = async () => {
+  const lines = Object.entries(zoneNames)
+    .filter(([zone]) => layout[zone]?.length)
+    .map(([zone, name]) => '- ' + name + '：' + layout[zone].map(id => parts[id].name).join('、'));
+  const text = '次のレイアウトで画面を作ってください。\n' + lines.join('\n') + (lines.some(line => line.includes('サイドバー')) ? '\nスマホ幅ではサイドバーを隠し、☰で開きます。' : '');
+  const output = document.querySelector('#output');
+  output.value = text;
+  output.hidden = false;
+  try {
+    await navigator.clipboard.writeText(text);
+    document.querySelector('#status').textContent = 'コピーしました。';
+  } catch {
+    output.select();
+    document.querySelector('#status').textContent = '下の文章をコピーしてください。';
+  }
+};
+addEventListener('resize', fitScreen);
+layout = structuredClone(presets.admin);
+try {
+  const saved = JSON.parse(localStorage.getItem('layout'));
+  // 保存後に部品が変わっても壊れないよう、今ある部品だけ戻す
+  if (saved) layout = Object.fromEntries(Object.entries(saved).map(([zone, list]) => [zone, list.filter(id => parts[id])]));
+} catch {}
+render();
+fitScreen();
+</script>
+</body>
+</html>
